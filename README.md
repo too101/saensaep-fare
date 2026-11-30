@@ -32,14 +32,14 @@
 - HTML / CSS / JavaScript ล้วน (vanilla)
 - ฟอนต์ [Google Sans](https://fonts.google.com/specimen/Google+Sans) ผ่าน Google Fonts
 - [GoatCounter](https://www.goatcounter.com/) สำหรับสถิติผู้เข้าชม
-- Web App Manifest + Service Worker (แบบไม่แคชอะไรเลย) สำหรับรองรับการติดตั้งเป็นแอป
+- Web App Manifest + Service Worker (Network-First + แคชสำรอง) รองรับการติดตั้งเป็นแอปและใช้งานออฟไลน์ได้
 
 ## โครงสร้างไฟล์
 
 ```
 ├── index.html              เว็บแอปหลัก (ทุกอย่างอยู่ในไฟล์นี้)
 ├── manifest.json            ตั้งค่าชื่อ/ไอคอนตอนเพิ่มไปหน้าจอหลัก
-├── sw.js                     service worker (ไม่แคชอะไร มีไว้ให้ผ่านเกณฑ์ติดตั้งแอปของเบราว์เซอร์)
+├── sw.js                     service worker (Network-First + แคชสำรอง สำหรับติดตั้งแอปและใช้งานออฟไลน์)
 ├── icon-192.png              ไอคอนแอป (Android)
 ├── icon-512.png              ไอคอนแอป (Android)
 ├── icon-maskable-512.png     ไอคอนแอปแบบเผื่อขอบ (Android adaptive icon)

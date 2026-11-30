@@ -9,6 +9,7 @@
 <meta property="og:title" content="เช็กค่าโดยสารเรือคลองแสนแสบ ครบ 27 ท่า">
 <meta property="og:description" content="แตะเลือกท่าต้นทาง-ปลายทาง รู้ราคาทันที วัดศรีบุญเรือง–ผ่านฟ้าฯ">
 <meta property="og:url" content="https://too101.github.io/saensaep-fare/">
+<link rel="canonical" href="https://too101.github.io/saensaep-fare/">
 <meta property="og:image" content="https://too101.github.io/saensaep-fare/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +26,8 @@
 <meta name="apple-mobile-web-app-title" content="ค่าเรือแสนแสบ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --paper:#F1F6F3;
@@ -34,6 +36,7 @@
   --water:#0E6B54;
   --water-deep:#0A4A3B;
   --boat:#E4572E;
+  --boat-text:#BC3C17;
   --line:#C9D8D1;
   --card:#FFFFFF;
   --f13:#DFF2E9; --f13t:#0A5741;
@@ -46,6 +49,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 html,body{overflow-x:hidden;max-width:100%}
+button,a,summary{touch-action:manipulation}
 body{
   font-family:'Google Sans',-apple-system,'Segoe UI',sans-serif;
   background:var(--paper); color:var(--ink);
@@ -65,13 +69,13 @@ header{padding:34px 0 6px}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
   font-size:13px;font-weight:600;letter-spacing:.06em;
-  color:var(--boat);text-transform:uppercase
+  color:var(--boat-text);text-transform:uppercase
 }
 .eyebrow::before{content:"";width:26px;height:3px;background:var(--boat);border-radius:2px}
 .sub{color:var(--ink-soft);font-size:14.5px}
 
 .result{
-  display:flex;align-items:center;gap:14px;
+  display:flex;align-items:center;gap:14px;min-height:96px;
   background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:12px 16px;margin-top:14px
 }
@@ -81,7 +85,13 @@ header{padding:34px 0 6px}
   background:var(--f13);color:var(--f13t);
   transition:background .25s ease,color .25s ease
 }
-.fare-badge .num{font-family:'Google Sans',sans-serif;font-weight:600;font-size:34px;line-height:1.05;display:block}
+.fare-badge[data-tier="0"],.chip[data-tier="0"]{background:var(--f13);color:var(--f13t)}
+.fare-badge[data-tier="2"],.chip[data-tier="2"]{background:var(--f15);color:var(--f15t)}
+.fare-badge[data-tier="4"],.chip[data-tier="4"]{background:var(--f17);color:var(--f17t)}
+.fare-badge[data-tier="6"],.chip[data-tier="6"]{background:var(--f19);color:var(--f19t)}
+.fare-badge[data-tier="8"],.chip[data-tier="8"]{background:var(--f21);color:var(--f21t)}
+.fare-badge[data-tier="10"],.chip[data-tier="10"]{background:var(--f23);color:var(--f23t)}
+.fare-badge .num{font-family:'Google Sans',sans-serif;font-weight:600;font-size:34px;line-height:1.05;display:block;font-variant-numeric:tabular-nums}
 .fare-badge .unit{font-size:13px;font-weight:600}
 .result-detail{flex:1;min-width:0;color:var(--ink-soft);font-size:13.5px;line-height:1.5}
 .result-detail strong{color:var(--ink);font-weight:600}
@@ -113,7 +123,7 @@ h2{font-size:17px;font-weight:600;color:var(--water-deep)}
 .pier .dot{
   flex:none;width:14px;height:14px;margin-left:4px;border-radius:50%;
   background:var(--paper);border:3px solid var(--line);
-  transition:all .15s ease;position:relative;z-index:1
+  transition:background-color .15s ease,border-color .15s ease;position:relative;z-index:1
 }
 .pier .nm{
   flex:1;min-width:0;line-height:1.3;
@@ -121,14 +131,14 @@ h2{font-size:17px;font-weight:600;color:var(--water-deep)}
 }
 .pier.sel .dot{background:var(--boat);border-color:var(--boat)}
 .pier.sel{font-weight:600}
-.pier.sel .nm{color:var(--boat)}
+.pier.sel .nm{color:var(--boat-text)}
 .pier.between .dot{border-color:var(--water);background:var(--water)}
 .pier .fee{
   flex:none;min-width:42px;font-size:14px;font-weight:600;text-align:right;
   color:var(--water);visibility:hidden;font-variant-numeric:tabular-nums
 }
 .pier.show-fee .fee{visibility:visible}
-.pier.sel .fee{color:var(--boat)}
+.pier.sel .fee{color:var(--boat-text)}
 
 .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chip{font-size:12.5px;font-weight:600;padding:4px 13px;border-radius:99px}
@@ -184,21 +194,49 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
 #updateBar{
   display:block;width:100%;margin-top:10px;padding:9px 14px;
   border:1.5px solid var(--boat);border-radius:10px;
-  background:#FDEEE8;color:var(--boat);
+  background:#FDEEE8;color:var(--boat-text);
   font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:center
 }
 #updateBar[hidden]{display:none}
 #noticeBar{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:7px 8px 7px 12px;
-  border:1.5px solid var(--boat);border-radius:10px;background:#FDEEE8;color:var(--boat);
+  border:1.5px solid var(--boat);border-radius:10px;background:#FDEEE8;color:var(--boat-text);
   font-size:13px;font-weight:600;line-height:1.35}
 #noticeBar[hidden]{display:none}
 #noticeText{flex:1;white-space:pre-line}
 #noticeClose{border:0;background:none;color:inherit;font:inherit;font-size:18px;line-height:1;cursor:pointer;padding:0 4px}
-#updateBar:hover{background:var(--boat);color:#fff}
+#updateBar:hover{background:var(--boat-text);color:#fff}
 
 .note{margin-top:16px;font-size:13px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:12px}
 .note .src{color:var(--water);font-weight:600;text-decoration-color:var(--line);text-underline-offset:3px}
 .note .src:hover{text-decoration-color:var(--water)}
+.schedule-box[hidden]{display:none}
+.schedule-box{
+  margin-top:10px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);overflow:hidden
+}
+.schedule-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px 8px 14px;background:var(--water-deep);color:#fff;
+  font-size:13.5px;font-weight:600
+}
+#scheduleClose{
+  border:0;background:none;color:inherit;font:inherit;font-size:18px;
+  line-height:1;cursor:pointer;padding:0 4px
+}
+.schedule-wrap{overflow-x:auto}
+.schedule-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.schedule-tbl th,.schedule-tbl td{padding:8px 10px;text-align:center;border-top:1px solid var(--line)}
+.schedule-tbl thead th{
+  border-top:0;background:#E8F3EE;color:var(--water-deep);
+  font-size:12.5px;font-weight:600;white-space:nowrap
+}
+.schedule-tbl th:first-child,.schedule-tbl td:first-child{text-align:left}
+.schedule-tbl tbody tr:nth-child(even){background:#F6FAF8}
+.schedule-tbl .trip{display:block;font-weight:600;color:var(--ink);line-height:1.3}
+.schedule-tbl .dir{display:block;font-size:12px;color:var(--ink-soft);line-height:1.3;margin-top:1px}
+.schedule-tbl td.t-wk{font-weight:600;color:#0B5ED7}
+.schedule-tbl td.t-sat{font-weight:600;color:#7B2CBF}
+.schedule-tbl td.t-sun{font-weight:600;color:#C92A2A}
 
 /* ---------- โหมดมือถือ: จอเดียว ไม่ต้องเลื่อน ---------- */
 @media (max-width:680px){
@@ -209,6 +247,8 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
     padding:0 12px 10px
   }
   body.scrollable .app,body.autoscroll .app{height:auto}
+  main{flex:1;min-height:0;display:flex;flex-direction:column}
+  body.autoscroll main{flex:none}
   body.autoscroll .route{flex:none}
   body.autoscroll .route .col{grid-auto-rows:auto;align-content:start}
   #langToggle{padding:4px 12px;font-size:11.5px}
@@ -216,11 +256,11 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
   .eyebrow{font-size:15px}
   .eyebrow::before{width:20px;height:3px}
   .sub{display:none}
-  .result{padding:8px 10px;margin-top:8px;gap:10px}
+  .result{padding:8px 10px;margin-top:8px;gap:10px;min-height:84px}
   .fare-badge{min-width:76px;padding:5px 10px 3px}
   .fare-badge .num{font-size:26px}
   .fare-badge .unit{font-size:11.5px}
-  .result-detail{font-size:12px;line-height:1.4}
+  .result-detail{font-size:12px;line-height:1.35}
   #clear{height:30px;padding:0 10px;font-size:11.5px}
   .route-head{margin:8px 2px 0}
   h2{font-size:15px}
@@ -242,6 +282,11 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
   #noticeBar{font-size:12px}
   .settings{margin-top:0}
   .settings summary{font-size:12px;padding:4px 12px}
+  .schedule-head{font-size:12.5px;padding:7px 8px 7px 12px}
+  .schedule-tbl{font-size:12.5px}
+  .schedule-tbl th,.schedule-tbl td{padding:6px 5px}
+  .schedule-tbl thead th{font-size:11px}
+  .schedule-tbl .dir{font-size:10.5px}
 }
 /* จอเตี้ยมาก: เนื้อหาไม่พอดีจอ ยอมให้เลื่อนได้ */
 @media (max-width:680px) and (max-height:600px){
@@ -257,7 +302,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
 <div class="app">
 <header>
   <div class="head-row">
-    <span class="eyebrow" id="eyebrow">ค่าโดยสารเรือคลองแสนแสบ</span>
+    <h1 class="eyebrow" id="eyebrow">ค่าโดยสารเรือคลองแสนแสบ</h1>
     <button id="langToggle" type="button">English</button>
   </div>
   <p class="sub" id="subText">แตะจุดบนแผนผังเพื่อเลือกท่าต้นทางและปลายทาง ระบบจะแสดงค่าโดยสารทันที</p>
@@ -265,12 +310,13 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
   <div id="noticeBar" role="status" hidden><span id="noticeText"></span><button id="noticeClose" type="button" aria-label="ปิด">×</button></div>
 </header>
 
+<main>
 <div class="result">
-  <div class="fare-badge" id="badge" role="status" aria-live="polite">
+  <div class="fare-badge" id="badge" data-tier="0" role="status" aria-live="polite">
     <span class="num" id="fareNum">–</span>
     <span class="unit" id="unitText">บาท</span>
   </div>
-  <p class="result-detail" id="detail"></p>
+  <p class="result-detail" id="detail" aria-live="polite"></p>
   <button id="clear" type="button">เริ่มใหม่</button>
 </div>
 
@@ -284,6 +330,7 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
 </div>
 
 <div class="legend" id="legend"></div>
+</main>
 
 <div class="foot">
 <details class="settings" id="settings">
@@ -303,10 +350,30 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
 <p class="install-note" id="installNote" hidden></p>
 
 <p class="note">
+  <a class="src" id="scheduleLink" href="#scheduleBox" aria-expanded="false" aria-controls="scheduleBox">เวลาเดินเรือ</a> ·
   <a class="src" id="srcLink1" href="https://github.com/too101/saensaep-fare/archive/refs/heads/main.zip">ดาวน์โหลดซอร์สโค้ด</a> ·
   <a class="src" id="srcLink2" href="https://github.com/too101/saensaep-fare">ดูโค้ดบน GitHub</a> ·
   <a class="src" id="contactLink" href="mailto:too101@gmail.com">ติดต่อผู้พัฒนา</a>
 </p>
+<section class="schedule-box" id="scheduleBox" aria-labelledby="scheduleTitle" hidden>
+  <div class="schedule-head">
+    <span id="scheduleTitle">เวลาให้บริการเรือคลองแสนแสบ</span>
+    <button id="scheduleClose" type="button" aria-label="ปิด">×</button>
+  </div>
+  <div class="schedule-wrap">
+    <table class="schedule-tbl">
+      <thead>
+        <tr>
+          <th id="schColTrip">เที่ยวเรือ</th>
+          <th id="schColWk">จันทร์–ศุกร์</th>
+          <th id="schColSat">เสาร์</th>
+          <th id="schColSun">อาทิตย์–วันหยุด</th>
+        </tr>
+      </thead>
+      <tbody id="scheduleBody"></tbody>
+    </table>
+  </div>
+</section>
 </div>
 
 <script>
@@ -316,11 +383,11 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margi
    ราคาทุกระยะจะขยับตามอัตโนมัติ (ส่วนต่างระหว่างระยะคงเดิม)
    ------------------------------------------------------------
    ★ ทุกครั้งที่แก้ไฟล์นี้ ให้ปรับเวอร์ชันและวันที่สองบรรทัดล่าง ★
-   ระบบจะแสดงเวอร์ชันในหน้าเว็บ และใช้วันที่เทียบกับ commit ล่าสุด
-   บน GitHub เพื่อแจ้งผู้ใช้ให้รีเฟรชเมื่อมีเวอร์ชันใหม่กว่า
+   ระบบจะแสดงเวอร์ชันในหน้าเว็บ และเทียบเลขเวอร์ชันกับไฟล์ล่าสุดบนเซิร์ฟเวอร์
+   เพื่อแจ้งผู้ใช้ให้รีเฟรชเมื่อมีเวอร์ชันใหม่กว่า
    ============================================================ */
-const APP_VERSION = "4.11";
-const APP_UPDATED = "2026-11-19";   /* รูปแบบ ปี-เดือน-วัน (ค.ศ.) */
+const APP_VERSION = "4.12";
+const APP_UPDATED = "2026-11-30";   /* รูปแบบ ปี-เดือน-วัน (ค.ศ.) */
 
 /* ============================================================
    ตารางค่าโดยสารเริ่มต้นตามวันมีผล (เวลาไทย UTC+7 ไม่ขึ้นกับนาฬิกาเครื่อง)
@@ -344,9 +411,6 @@ const NOTICES = [
   // {id:"pier-closed-2026-11", from:"2026-11-01", until:"2026-11-03",
   //  th:"วันที่ 2 พ.ย. ท่าเรือบางกะปิปิดปรับปรุงชั่วคราว",
   //  en:"Bang Kapi pier is temporarily closed on 2 Nov."},
-  {id:"loykrathong-2026-11-24", from:"2026-11-19", until:"2026-11-24",
-   th:"วันอังคารที่ 24 พ.ย. 2569 (วันลอยกระทง) เรือเที่ยวสุดท้าย\nวัดศรีฯ ไป ประตูน้ำ 17:00\nประตูน้ำ ไป ผ่านฟ้า 11:45\nผ่านฟ้า ไป วัดศรีฯ 12:00\nประตูน้ำ ไป วัดศรีฯ 18:00",
-   en:"Tue 24 Nov 2026 (Loy Krathong Day) - last boats\nWat Sriboonreung to Pratunam 17:00\nPratunam to Phan Fa Lilat 11:45\nPhan Fa Lilat to Wat Sriboonreung 12:00\nPratunam to Wat Sriboonreung 18:00"},
 ];
 
 const thaiToday=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
@@ -367,12 +431,20 @@ const piers=[
 {th:"บางกะปิ",en:"Bangkapi"},{th:"วัดศรีบุญเรือง",en:"Wat Sriboonreung"}];
 const full=(p,lang)=>lang==="en"?p.en:p.th;
 
+const BOAT_SCHEDULE=[
+  {th:["เที่ยวแรก","วัดศรีบุญเรือง → ประตูน้ำ"],en:["First boat","Wat Sriboonreung → Pratunam"],wk:"05:30",sat:"06:00",sun:"06:00"},
+  {th:["เที่ยวสุดท้าย","วัดศรีบุญเรือง → ประตูน้ำ"],en:["Last boat","Wat Sriboonreung → Pratunam"],wk:"19:15",sat:"18:30",sun:"18:00"},
+  {th:["เที่ยวสุดท้าย","ประตูน้ำ → วัดศรีบุญเรือง"],en:["Last boat","Pratunam → Wat Sriboonreung"],wk:"20:30",sat:"19:15",sun:"18:45"},
+  {th:["เที่ยวสุดท้าย","ผ่านฟ้า → วัดศรีบุญเรือง"],en:["Last boat","Phan Fa Lilat → Wat Sriboonreung"],wk:"20:00",sat:"19:30",sun:"19:00"}
+];
+
 /* ============================================================
    ข้อความสองภาษา — หน้าเว็บเปิดเป็นภาษาไทยเสมอทุกครั้ง (ไม่จำค่า)
    ============================================================ */
 let lang="th";
 const T={
   th:{
+    title:"ค่าโดยสารเรือคลองแสนแสบ",
     eyebrow:"ค่าโดยสารเรือคลองแสนแสบ",
     sub:"แตะจุดบนแผนผังเพื่อเลือกท่าต้นทางและปลายทาง ระบบจะแสดงค่าโดยสารทันที",
     unit:"บาท",
@@ -387,9 +459,15 @@ const T={
     updateBar:"มีเวอร์ชันใหม่กว่านี้ · แตะเพื่อโหลดหน้าล่าสุด ⟳",
     fareSoon:(d,b)=>"ตั้งแต่ "+d+" ค่าโดยสารเริ่มต้นจะปรับเป็น "+b+" บาท",
     fareDone:(d,b)=>"ค่าโดยสารเริ่มต้นได้ปรับเป็น "+b+" บาท ตั้งแต่ "+d,
+    scheduleLink:"เวลาเดินเรือ",
+    scheduleTitle:"เวลาให้บริการเรือคลองแสนแสบ",
+    scheduleCols:["เที่ยวเรือ","จันทร์–ศุกร์","เสาร์","อาทิตย์–วันหยุด"],
+    close:"ปิด",
     srcLink1:"ดาวน์โหลดซอร์สโค้ด",
     srcLink2:"ดูโค้ดบน GitHub",
     srcLink3:"ติดต่อผู้พัฒนา",
+    mailSubject:v=>"ค่าโดยสารเรือคลองแสนแสบ (เวอร์ชัน "+v+")",
+    mailBody:(v,dt,url)=>"\n\n----------\nเวอร์ชัน: "+v+"\nอัปเดตล่าสุด: "+dt+"\nหน้าเว็บ: "+url,
     verLabel:(v,dt)=>"เวอร์ชัน "+v+" · อัปเดต "+dt,
     baseTag:v=>"· เริ่มต้น "+v+" บาท",
     detailEmpty:"แตะจุดบนแผนผังเพื่อเลือก<strong>ท่าต้นทาง</strong>",
@@ -402,6 +480,7 @@ const T={
     installNote:'บน iPhone/iPad: กดปุ่มแชร์ <strong>⬆️ Share</strong> แถบด้านล่างของ Safari แล้วเลื่อนหาเมนู <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong>'
   },
   en:{
+    title:"Khlong Saen Saep Boat Fare",
     eyebrow:"Khlong Saen Saep Boat Fare",
     sub:"Tap points on the map to pick your origin and destination pier — the fare shows instantly.",
     unit:"Baht",
@@ -416,9 +495,15 @@ const T={
     updateBar:"A newer version is available · tap to reload ⟳",
     fareSoon:(d,b)=>"From "+d+", the starting fare will change to "+b+" baht",
     fareDone:(d,b)=>"The starting fare changed to "+b+" baht from "+d,
+    scheduleLink:"Boat schedule",
+    scheduleTitle:"Khlong Saen Saep Boat Service Hours",
+    scheduleCols:["Trip","Mon–Fri","Sat","Sun & Holidays"],
+    close:"Close",
     srcLink1:"Download source code",
     srcLink2:"View code on GitHub",
     srcLink3:"Contact the developer",
+    mailSubject:v=>"Khlong Saen Saep Boat Fare (Version "+v+")",
+    mailBody:(v,dt,url)=>"\n\n----------\nVersion: "+v+"\nLast updated: "+dt+"\nURL: "+url,
     verLabel:(v,dt)=>"Version "+v+" · Updated "+dt,
     baseTag:v=>"· Starting "+v+" Baht",
     detailEmpty:"Tap a point on the map to pick your <strong>origin pier</strong>",
@@ -446,10 +531,19 @@ const tier=(a,b)=>a===b?null:M[Math.max(a,b)-1][Math.min(a,b)];
 let base=BASE_FARE;
 const adj=t=>t===null?null:t+base; /* rle เก็บเป็น "ส่วนต่างจากราคาเริ่มต้น" (0,2,4,6,8,10) ราคาจริง = เริ่มต้น + ส่วนต่าง */
 
-const tiers={0:["--f13","--f13t"],2:["--f15","--f15t"],4:["--f17","--f17t"],6:["--f19","--f19t"],8:["--f21","--f21t"],10:["--f23","--f23t"]};
-const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const TIER_OFFSETS=[0,2,4,6,8,10];
 
-const colA=document.getElementById("colA"),colB=document.getElementById("colB"),
+/* ล้างพารามิเตอร์ ?v=... ที่ใช้บัสต์แคชหลังกดอัปเดต เพื่อให้ URL สะอาดเวลาแชร์หรือส่งอีเมล */
+try{
+  const sp=new URLSearchParams(location.search);
+  if(sp.has("v")){
+    sp.delete("v");
+    const qs=sp.toString();
+    history.replaceState(null,"",location.pathname+(qs?"?"+qs:"")+location.hash);
+  }
+}catch(e){}
+
+const routeEl=document.getElementById("route"),colA=document.getElementById("colA"),colB=document.getElementById("colB"),
 badge=document.getElementById("badge"),fareNum=document.getElementById("fareNum"),
 detail=document.getElementById("detail"),legend=document.getElementById("legend"),
 baseFare=document.getElementById("baseFare"),baseTag=document.getElementById("baseTag"),
@@ -461,6 +555,11 @@ settingsSummaryEl=document.getElementById("settingsSummaryText"),baseFareLabelEl
 resetBaseBtn=document.getElementById("resetBase"),settingsNoteEl=document.getElementById("settingsNote"),
 srcLink1El=document.getElementById("srcLink1"),
 srcLink2El=document.getElementById("srcLink2"),contactLinkEl=document.getElementById("contactLink"),
+scheduleLinkEl=document.getElementById("scheduleLink"),scheduleBoxEl=document.getElementById("scheduleBox"),
+scheduleTitleEl=document.getElementById("scheduleTitle"),scheduleCloseBtn=document.getElementById("scheduleClose"),
+schColTripEl=document.getElementById("schColTrip"),schColWkEl=document.getElementById("schColWk"),
+schColSatEl=document.getElementById("schColSat"),schColSunEl=document.getElementById("schColSun"),
+scheduleBodyEl=document.getElementById("scheduleBody"),noticeCloseBtn=document.getElementById("noticeClose"),
 langToggleBtn=document.getElementById("langToggle"),verEl=document.getElementById("ver"),
 updateBarEl=document.getElementById("updateBar");
 
@@ -475,36 +574,40 @@ const displayOrder=piers.map((_,i)=>i).reverse();
 displayOrder.forEach((i,pos)=>{
   const b=document.createElement("button");
   b.type="button";b.className="pier";b.dataset.i=i;
+  b.setAttribute("aria-pressed","false");
   b.innerHTML='<span class="dot"></span><span class="nm"></span><span class="fee"></span>';
-  b.addEventListener("click",()=>pick(i));
   (pos<14?colA:colB).appendChild(b);
-  btns.push(b);
+  btns.push({el:b,i,nm:b.querySelector(".nm"),fee:b.querySelector(".fee")});
+});
+routeEl.addEventListener("click",(e)=>{
+  const btn=e.target.closest(".pier");
+  if(btn)pick(+btn.dataset.i);
 });
 
 function renderPierLabels(){
-  btns.forEach(el=>{
-    const i=+el.dataset.i, p=piers[i], name=full(p,lang);
-    el.title=name;
-    el.querySelector(".nm").textContent=name;
+  btns.forEach(b=>{
+    const name=full(piers[b.i],lang);
+    b.el.title=name;
+    b.nm.textContent=name;
   });
 }
 
+const legendChips=TIER_OFFSETS.map(f=>{
+  const c=document.createElement("span");
+  c.className="chip";
+  c.dataset.tier=f;
+  legend.appendChild(c);
+  return {el:c,f};
+});
 function drawLegend(){
-  legend.innerHTML="";
-  Object.keys(tiers).forEach(f=>{
-    const c=document.createElement("span");
-    c.className="chip";
-    c.style.background=css(tiers[f][0]);
-    c.style.color=css(tiers[f][1]);
-    c.textContent=adj(+f)+T[lang].legendSuffix;
-    legend.appendChild(c);
-  });
+  const suf=T[lang].legendSuffix;
+  legendChips.forEach(c=>{c.el.textContent=adj(c.f)+suf;});
   baseTag.textContent=base!==BASE_FARE?T[lang].baseTag(base):"";
 }
 
 function pick(i){
   if(selA===null){selA=i;}
-  else if(selB===null){if(i!==selA)selB=i;}
+  else if(selB===null){if(i===selA)selA=null;else selB=i;}
   else{selA=i;selB=null;}
   update();
   fitCheck();
@@ -522,20 +625,50 @@ baseFare.addEventListener("blur",()=>{baseFare.value=base;}); /* ช่องว
 resetBaseBtn.addEventListener("click",()=>{
   base=BASE_FARE;baseFare.value=BASE_FARE;drawLegend();update();
 });
-/* เปิดแผงปรับราคา หรือข้อความวิธีติดตั้ง = อนุญาตให้เลื่อนหน้าได้ */
-let installNoteOpen=false;
+/* เปิดแผงปรับราคา, ข้อความวิธีติดตั้ง หรือตารางเวลาเดินเรือ = อนุญาตให้เลื่อนหน้าได้ */
+let installNoteOpen=false,scheduleOpen=false,scheduleRenderedLang=null;
 function syncScroll(){
-  document.body.classList.toggle("scrollable",settings.open||installNoteOpen);
+  document.body.classList.toggle("scrollable",settings.open||installNoteOpen||scheduleOpen);
 }
 settings.addEventListener("toggle",()=>{
   syncScroll();
   if(settings.open)settings.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
+function setScheduleOpen(open){
+  scheduleOpen=open;
+  if(open)renderSchedule();
+  scheduleBoxEl.hidden=!open;
+  scheduleLinkEl.setAttribute("aria-expanded",String(open));
+  syncScroll();
+  if(open)setTimeout(()=>scheduleBoxEl.scrollIntoView({behavior:"smooth",block:"nearest"}),50);
+  else fitCheck();
+}
+scheduleLinkEl.addEventListener("click",(e)=>{
+  e.preventDefault();
+  setScheduleOpen(!scheduleOpen);
+});
+scheduleCloseBtn.addEventListener("click",()=>setScheduleOpen(false));
+function renderSchedule(){
+  const t=T[lang];
+  scheduleLinkEl.textContent=t.scheduleLink;
+  if(!scheduleOpen||scheduleRenderedLang===lang)return;
+  scheduleRenderedLang=lang;
+  scheduleTitleEl.textContent=t.scheduleTitle;
+  scheduleCloseBtn.setAttribute("aria-label",t.close);
+  schColTripEl.textContent=t.scheduleCols[0];
+  schColWkEl.textContent=t.scheduleCols[1];
+  schColSatEl.textContent=t.scheduleCols[2];
+  schColSunEl.textContent=t.scheduleCols[3];
+  scheduleBodyEl.innerHTML=BOAT_SCHEDULE.map(r=>{
+    const[trip,dir]=r[lang]||r.th;
+    return '<tr><td><span class="trip">'+trip+'</span><span class="dir">'+dir+'</span></td><td class="t-wk">'+r.wk+'</td><td class="t-sat">'+r.sat+'</td><td class="t-sun">'+r.sun+'</td></tr>';
+  }).join("");
+}
 
 /* ---------- เพิ่มไปยังหน้าจอหลัก (Add to Home Screen) ----------
    Android/Chrome: ดัก beforeinstallprompt แล้วสั่งเปิด dialog ติดตั้งจริงตอนกดปุ่ม
-   (ต้องมี service worker ที่มี fetch handler เว็บถึงจะเข้าเงื่อนไข ติดตั้งได้ —
-   ตัว sw.js ที่ลงทะเบียนไว้ไม่แคชอะไรเลย ไม่กระทบระบบเช็กเวอร์ชันใหม่)
+   (ต้องมี service worker ที่มี fetch handler เว็บถึงจะเข้าเงื่อนไขติดตั้งได้ —
+   ตัว sw.js ใช้กลยุทธ์ Network-First เพื่อโหลดสดเมื่อมีเน็ต และใช้งานออฟไลน์จากแคชได้เมื่อไม่มีเน็ต)
    iOS Safari: ไม่รองรับ event นี้เลย ไม่มีทางสั่งเปิด dialog ด้วยโค้ด ต้อง
    โชว์คำแนะนำให้กดปุ่มแชร์เองแทน */
 const installBtn=document.getElementById("installBtn"),installNote=document.getElementById("installNote");
@@ -574,12 +707,12 @@ installBtn.addEventListener("click",async()=>{
 });
 
 function update(){
-  const a=selA,b=selB;
-  btns.forEach(el=>{
-    const i=+el.dataset.i;
-    el.classList.toggle("sel",i===a||i===b);
-    el.classList.toggle("between",a!==null&&b!==null&&i>Math.min(a,b)&&i<Math.max(a,b));
-    const fee=el.querySelector(".fee");
+  const a=selA,b=selB,lo=a!==null&&b!==null?Math.min(a,b):-1,hi=a!==null&&b!==null?Math.max(a,b):-1;
+  btns.forEach(({el,i,fee})=>{
+    const isSel=i===a||i===b;
+    el.classList.toggle("sel",isSel);
+    el.setAttribute("aria-pressed",String(isSel));
+    el.classList.toggle("between",lo>=0&&i>lo&&i<hi);
     if(a===null){fee.textContent="";el.classList.remove("show-fee");}
     else if(i===a){fee.textContent=T[lang].origin;el.classList.add("show-fee");}
     else{fee.textContent=adj(tier(a,i));el.classList.add("show-fee");}
@@ -588,27 +721,26 @@ function update(){
   if(a===null){
     fareNum.textContent="–";
     detail.innerHTML=T[lang].detailEmpty;
-    badge.style.background=css("--f13");badge.style.color=css("--f13t");
+    badge.dataset.tier="0";
     return;
   }
   if(b===null){
     fareNum.textContent="–";
     detail.innerHTML=T[lang].detailOriginOnly(full(piers[a],lang));
-    badge.style.background=css("--f13");badge.style.color=css("--f13t");
+    badge.dataset.tier="0";
     return;
   }
-  const t=tier(a,b),f=adj(t);
-  const lo=Math.min(a,b),hi=Math.max(a,b),stops=hi-lo-1;
+  const t=tier(a,b),f=adj(t),stops=hi-lo-1;
   fareNum.textContent=f;
   detail.innerHTML=T[lang].detailBoth(full(piers[a],lang),full(piers[b],lang),hi-lo,stops);
-  badge.style.background=css(tiers[t][0]);
-  badge.style.color=css(tiers[t][1]);
+  badge.dataset.tier=String(t);
 }
 
 /* ---------- สลับภาษา: ทาน้ำหนักข้อความคงที่และเรียก render ที่เกี่ยวข้องใหม่ ---------- */
 function applyLang(){
   document.documentElement.lang=lang;
   const t=T[lang];
+  document.title=t.title;
   eyebrowEl.textContent=t.eyebrow;
   subEl.textContent=t.sub;
   unitEl.textContent=t.unit;
@@ -623,11 +755,13 @@ function applyLang(){
   srcLink2El.textContent=t.srcLink2;
   contactLinkEl.textContent=t.srcLink3;
   updateBarEl.textContent=t.updateBar;
-  renderNotice();
+  noticeCloseBtn.setAttribute("aria-label",t.close);
+  renderNotice(false);
   langToggleBtn.textContent=t.langBtn;
   installBtn.textContent=t.installBtn;
   if(installNoteOpen)installNote.innerHTML=t.installNote;
   renderPierLabels();
+  renderSchedule();
   renderVersionInfo();
   drawLegend();
   update();
@@ -648,6 +782,7 @@ langToggleBtn.addEventListener("click",()=>{
 const appEl=document.querySelector(".app");
 function fitCheck(){
   const body=document.body;
+  if(!window.matchMedia("(max-width:680px)").matches){body.classList.remove("autoscroll");return;}
   body.classList.add("autoscroll");      /* จัดวางแบบความสูงธรรมชาติ เพื่อวัดค่าจริง */
   const need=appEl.scrollHeight;         /* ความสูงที่ต้องใช้จริง */
   /* ความสูงจอที่มองเห็นจริง — ใช้ค่าจาก JS แทน 100dvh เพราะเบราว์เซอร์ในแอป
@@ -668,8 +803,11 @@ const fitCheckDebounced=()=>{clearTimeout(fitTimer);fitTimer=setTimeout(fitCheck
 window.addEventListener("resize",fitCheckDebounced);
 window.addEventListener("orientationchange",fitCheckDebounced);
 if(window.visualViewport)window.visualViewport.addEventListener("resize",fitCheckDebounced);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCheck);
-window.addEventListener("load",fitCheck);
+if(document.fonts){
+  if(document.fonts.ready)document.fonts.ready.then(fitCheckDebounced);
+  if(document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",fitCheckDebounced);
+}
+window.addEventListener("load",fitCheckDebounced);
 
 /* ---------- แถบประกาศ (แจ้งปรับราคาล่วงหน้า + ข่าวทั่วไป) ---------- */
 function activeNotice(){
@@ -689,13 +827,13 @@ function activeNotice(){
   const shown=list.filter(x=>!dis.split("|").includes(x.id));
   return shown[0]||null;
 }
-function renderNotice(){
+function renderNotice(refit=true){
   const n=activeNotice(),bar=document.getElementById("noticeBar");
   bar.hidden=!n;
   if(n){bar.dataset.id=n.id;document.getElementById("noticeText").textContent=n.text;}
-  if(typeof fitCheck==="function")fitCheck();
+  if(refit&&typeof fitCheck==="function")fitCheck();
 }
-document.getElementById("noticeClose").addEventListener("click",()=>{
+noticeCloseBtn.addEventListener("click",()=>{
   const bar=document.getElementById("noticeBar");
   try{
     const cur=(localStorage.getItem("dismissNotice")||"").split("|").filter(Boolean);
@@ -717,20 +855,17 @@ document.addEventListener("visibilitychange",()=>{
 });
 
 function renderVersionInfo(){
-  const dt=new Date(APP_UPDATED+"T00:00:00").toLocaleDateString(T[lang].dateLocale,{day:"numeric",month:"short",year:"numeric"});
-  verEl.textContent=T[lang].verLabel(APP_VERSION,dt);
+  const t=T[lang];
+  const dt=new Date(APP_UPDATED+"T00:00:00Z").toLocaleDateString(t.dateLocale,{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  verEl.textContent=t.verLabel(APP_VERSION,dt);
+  /* ใส่รายละเอียดเวอร์ชันในอีเมลติดต่อตามภาษาที่ใช้อยู่ */
+  const subject=t.mailSubject(APP_VERSION);
+  const body=t.mailBody(APP_VERSION,dt,location.href);
+  contactLinkEl.href="mailto:too101@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
 }
 
-/* ---------- แสดงเวอร์ชัน + ตรวจเวอร์ชันใหม่ ---------- */
+/* ---------- ตรวจเวอร์ชันใหม่ ---------- */
 (function(){
-  const thDate=new Date(APP_UPDATED+"T00:00:00").toLocaleDateString("th-TH",{day:"numeric",month:"short",year:"numeric"});
-  /* ใส่รายละเอียดเวอร์ชันในอีเมลติดต่อ เพื่อให้รู้ว่าผู้ใช้แจ้งจากเวอร์ชันใด */
-  const contact=document.getElementById("contactLink");
-  if(contact){
-    const subject="ค่าโดยสารเรือคลองแสนแสบ (เวอร์ชัน "+APP_VERSION+")";
-    const body="\n\n----------\nเวอร์ชัน: "+APP_VERSION+"\nอัปเดตล่าสุด: "+thDate+"\nหน้าเว็บ: "+location.href;
-    contact.href="mailto:too101@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  }
   const bar=document.getElementById("updateBar");
   let serverVer=null;
   /* เทียบเลขเวอร์ชันแบบตัวเลข: แจ้งเฉพาะเมื่อฝั่งเซิร์ฟเวอร์ "ใหม่กว่า"
@@ -764,29 +899,32 @@ function renderVersionInfo(){
       }
     }
   }catch(e){}
-  let lastCheck=0;
+  let lastCheck=0,checking=false;
   function checkForUpdate(){
+    if(location.protocol==="file:"||checking)return;
     const now=Date.now();
     if(now-lastCheck<21600000)return; /* เช็กถี่สุด 6 ชั่วโมงครั้ง กันเปลืองเน็ตตอนสลับแอปไปมา */
-    lastCheck=now;
+    checking=true;
     fetch(location.pathname+"?nocache="+now,{cache:"no-store"})
       .then(r=>r.ok?r.text():null)
       .then(html=>{
         if(!html)return;
         const m=html.match(/APP_VERSION\s*=\s*"([^"]+)"/);
         if(!m)return;
+        lastCheck=now; /* บันทึกเวลาเช็กล่าสุดเมื่อได้คำตอบจริงเท่านั้น — ถ้าไม่มีเน็ตจะลองใหม่ได้ทันทีเมื่อต่อเน็ต */
         serverVer=m[1];
         if(newer(serverVer,APP_VERSION)){bar.hidden=false;fitCheck();}
       })
-      .catch(()=>{});
+      .catch(()=>{})
+      .finally(()=>{checking=false;});
   }
   checkForUpdate();
-  /* เช็กซ้ำทุกครั้งที่กลับมาเปิดหน้าจอ (ไม่ใช่แค่ตอนโหลดครั้งแรก) — สำคัญ
-     สำหรับแอปที่เปิดจากไอคอนหน้าจอหลักแล้วค้างไว้นาน ๆ โดยไม่ได้ปิดจริง
-     เพราะบางเบราว์เซอร์/OS จะ "ปลุก" หน้าเดิมกลับมาแทนการโหลดใหม่ */
+  /* เช็กซ้ำทุกครั้งที่กลับมาเปิดหน้าจอหรือกลับมาต่อเน็ต (ไม่ใช่แค่ตอนโหลดครั้งแรก) — สำคัญ
+     สำหรับแอปที่เปิดจากไอคอนหน้าจอหลักแล้วค้างไว้นาน ๆ หรือเปิดตอนอับสัญญาณ */
   document.addEventListener("visibilitychange",()=>{
     if(document.visibilityState==="visible")checkForUpdate();
   });
+  window.addEventListener("online",checkForUpdate);
   bar.addEventListener("click",()=>{
     /* จดไว้แค่ว่า "กดอัปเดตแล้ว" เพื่อยืนยันผลหลังเปิดเวอร์ชันใหม่ได้สำเร็จ — ไม่ซ่อนแถบ ไม่จำว่าอัปเดตแล้ว
        ถ้าโหลดไม่สำเร็จ หรือได้หน้าเก่ากลับมา (CDN/แคช) แถบจะยังแจ้งเวอร์ชันเดิมต่อ จนกว่าจะเปิดเวอร์ชันใหม่ได้จริง */
@@ -797,6 +935,6 @@ function renderVersionInfo(){
 </script>
 <!-- นับสถิติผู้เข้าชม (GoatCounter — ไม่ใช้คุกกี้, ไม่เก็บข้อมูลส่วนตัว) -->
 <script data-goatcounter="https://saensaep.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
